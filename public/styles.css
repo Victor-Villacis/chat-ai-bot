@@ -1,25 +1,26 @@
 /* ============================================
-   THEME — CHANGE THESE TO MAKE IT YOURS
+   POKEMON THEME
    ============================================
-   Try editing a few values, save the file, and
-   the page will refresh on its own. Or ask
-   GitHub Copilot Chat: "make this theme
-   green and purple". */
+   A bold, playful theme inspired by Pokemon.
+   Red, yellow, blue and clean shapes create
+   a trainer-style chat interface. */
 
 :root {
-  --bg:           #0a0a0a;   /* page background */
-  --surface:      #161616;   /* AI bubble + input box */
-  --border:       #2a2a2a;   /* subtle dividers */
-  --text:         #ededed;   /* main text */
-  --text-muted:   #8a8a8a;   /* subtitles, hints */
-  --accent:       #3b82f6;   /* user bubble + send button */
-  --accent-hover: #2563eb;
-  --user-bubble:  var(--accent);
-  --ai-bubble:    var(--surface);
+  --bg:            linear-gradient(180deg, #1b3b70 0%, #08172f 55%, #0e1625 100%);
+  --surface:       #f9f7ef;   /* light panel surfaces */
+  --border:        #d4b14a;   /* golden trim */
+  --text:          #1a202c;   /* dark body copy */
+  --text-muted:    #4a5568;   /* subtle text */
+  --accent:        #f94144;   /* poke red */
+  --accent-hover:  #c92f3d;
+  --user-bubble:   #f94144;
+  --ai-bubble:     #ffffff;
+  --shadow:        0 24px 80px rgba(0, 0, 0, 0.35);
 
-  --radius:       12px;
-  --font: "Inter", system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
-  --max-width:    760px;
+  --radius:        18px;
+  --font: "Pokemon Solid", "Gill Sans", "Franklin Gothic Medium", "Arial Black", sans-serif;
+  --alt-font: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --max-width:     780px;
 }
 
 /* ============================================
@@ -35,10 +36,10 @@ html,
 body {
   margin: 0;
   padding: 0;
-  height: 100%;
+  min-height: 100%;
   background: var(--bg);
   color: var(--text);
-  font-family: var(--font);
+  font-family: var(--alt-font);
   font-size: 16px;
   line-height: 1.5;
 }
@@ -47,26 +48,32 @@ body {
   display: flex;
   flex-direction: column;
   align-items: center;
+  padding: 20px 0 32px;
 }
 
 .app-header {
   width: 100%;
   max-width: var(--max-width);
-  padding: 32px 24px 16px;
+  padding: 28px 24px 18px;
   text-align: center;
 }
 
 .app-title {
   margin: 0;
-  font-size: 28px;
-  font-weight: 700;
-  letter-spacing: -0.02em;
+  font-size: 36px;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  color: #ffe14a;
+  text-shadow: 0 0 10px rgba(255, 225, 74, 0.45);
+  font-family: var(--font);
 }
 
 .app-subtitle {
-  margin: 4px 0 0;
-  color: var(--text-muted);
-  font-size: 14px;
+  margin: 6px 0 0;
+  color: #f7b733;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
 }
 
 .chat {
@@ -77,15 +84,19 @@ body {
   flex-direction: column;
   padding: 0 24px 24px;
   min-height: 0;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 30px;
+  box-shadow: var(--shadow);
 }
 
 .chat-messages {
   flex: 1;
   overflow-y: auto;
-  padding: 16px 0;
+  padding: 20px 0;
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 14px;
 }
 
 .message {
@@ -103,69 +114,77 @@ body {
 }
 
 .message-bubble {
-  max-width: 80%;
-  padding: 12px 16px;
+  max-width: 78%;
+  padding: 16px 18px;
   border-radius: var(--radius);
   white-space: pre-wrap;
   word-wrap: break-word;
+  font-family: var(--alt-font);
+  line-height: 1.6;
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.12);
 }
 
 .message-user .message-bubble {
   background: var(--user-bubble);
   color: white;
-  border-bottom-right-radius: 4px;
+  border-bottom-right-radius: 6px;
+  border: 1px solid rgba(249, 65, 68, 0.18);
 }
 
 .message-ai .message-bubble {
   background: var(--ai-bubble);
-  border: 1px solid var(--border);
-  border-bottom-left-radius: 4px;
+  border: 1px solid rgba(212, 177, 74, 0.35);
+  border-bottom-left-radius: 6px;
 }
 
 .message-ai.is-streaming .message-bubble::after {
   content: "█";
   margin-left: 2px;
   animation: cursor-blink 1s steps(1) infinite;
-  color: var(--text-muted);
+  color: #718096;
 }
 
 .composer {
   display: flex;
-  gap: 8px;
-  padding-top: 12px;
-  border-top: 1px solid var(--border);
+  gap: 10px;
+  padding: 18px 0 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
 }
 
 .composer-input {
   flex: 1;
-  padding: 12px 14px;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
+  padding: 14px 18px;
+  background: #ffffff;
+  border: 2px solid rgba(212, 177, 74, 0.45);
+  border-radius: 999px;
   color: var(--text);
   font: inherit;
   outline: none;
-  transition: border-color 0.15s;
+  transition: border-color 0.15s, box-shadow 0.15s;
 }
 
 .composer-input:focus {
   border-color: var(--accent);
+  box-shadow: 0 0 0 4px rgba(249, 65, 68, 0.14);
 }
 
 .composer-send {
-  padding: 0 20px;
+  padding: 0 22px;
+  min-width: 120px;
   background: var(--accent);
   color: white;
   border: none;
-  border-radius: var(--radius);
+  border-radius: 999px;
   font: inherit;
-  font-weight: 600;
+  font-weight: 700;
+  letter-spacing: 0.015em;
   cursor: pointer;
-  transition: background 0.15s;
+  transition: background 0.15s, transform 0.15s;
 }
 
 .composer-send:hover:not(:disabled) {
   background: var(--accent-hover);
+  transform: translateY(-1px);
 }
 
 .composer-send:disabled {
@@ -176,7 +195,7 @@ body {
 @keyframes msg-in {
   from {
     opacity: 0;
-    transform: translateY(4px);
+    transform: translateY(6px);
   }
   to {
     opacity: 1;
