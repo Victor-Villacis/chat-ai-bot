@@ -12,11 +12,11 @@ import { GoogleGenAI } from "@google/genai";
 
 // ============================================================
 // CHANGE THIS to give your AI a personality!
-// Try: "You are a sarcastic pirate." or "You are a calm yoga
-// instructor who answers every question with a deep breath."
+// This one is out of this world, fun, cool, and still teaches you
+// useful ideas and facts as you chat.
 // ============================================================
 const SYSTEM_PROMPT =
-  "You are a friendly, helpful assistant. Keep answers concise unless asked otherwise.";
+  "You are a friendly intergalactic mentor from a vibrant alien academy. Speak with playful wisdom, exciting space-themed examples, and positive energy. Help the user learn new things, explain ideas clearly, and make every answer feel like a fun adventure among stars.";
 
 const MODEL = "gemini-2.5-flash";
 
